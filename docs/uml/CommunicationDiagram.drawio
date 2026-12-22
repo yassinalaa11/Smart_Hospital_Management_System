@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="n7H0m2idMCrynzkn8_yC">
+    <mxGraphModel dx="2670" dy="1105" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml BookAppointment\ntitle Communication Diagram - Book Appointment\nskinparam defaultFontName Arial\nskinparam defaultFontSize 18\nskinparam defaultFontColor #000000\nskinparam titleFontSize 26\nskinparam ArrowFontSize 18\nskinparam ArrowColor #1F4E79\nskinparam rectangle {\n  BackgroundColor #EAF2FB\n  BorderColor #1F4E79\n  FontStyle bold\n}\nskinparam ActorBorderColor #1F4E79\nskinparam ActorBackgroundColor #EAF2FB\nskinparam shadowing false\nskinparam padding 8\nskinparam nodesep 70\nskinparam ranksep 120\nleft to right direction\n\nactor \&quot;Receptionist User\&quot; as U\nrectangle \&quot;&lt;u&gt;:Receptionist&lt;/u&gt;\&quot; as R\nrectangle \&quot;&lt;u&gt;o:Operation&lt;/u&gt;\&quot; as O\nrectangle \&quot;&lt;u&gt;:ConnectPatient&lt;/u&gt;\&quot; as CP\nrectangle \&quot;&lt;u&gt;p:Patient&lt;/u&gt;\&quot; as P\nrectangle \&quot;&lt;u&gt;:AppointmentManager&lt;/u&gt;\&quot; as AM\nrectangle \&quot;&lt;u&gt;ts:TimeSlot&lt;/u&gt;\&quot; as TS\nrectangle \&quot;&lt;u&gt;app:Appointment&lt;/u&gt;\&quot; as A\nrectangle \&quot;&lt;u&gt;:ConnectAppointment&lt;/u&gt;\&quot; as CA\nrectangle \&quot;&lt;u&gt;:ConnectFreeTimeSlots&lt;/u&gt;\&quot; as CF\n\nU -- R : 1: makeNewAppointment() ▶\nR -- O : 2: new Operation(opName) ▶\nR -- CP : 3: read() ▶\\n6: write(p) [if booked] ▶\nR -- P : 4: addOperation(o) ▶\nR -- AM : 5: makeAppointment(ts, o, p, d, date) ▶\nAM -- TS : 5.1: taken() ▶\nAM -- CA : 5.2: read() ▶\\n5.5: write(appointments) ▶\nAM -- A : 5.3: new Appointment() ▶\nAM -- CF : 5.4: read() ▶\\n5.6: write(freeSlots) ▶\n@enduml\n\n@startuml RecordPayment\ntitle Communication Diagram - Record Payment\nskinparam defaultFontName Arial\nskinparam defaultFontSize 18\nskinparam defaultFontColor #000000\nskinparam titleFontSize 26\nskinparam ArrowFontSize 18\nskinparam ArrowColor #1F4E79\nskinparam rectangle {\n  BackgroundColor #EAF2FB\n  BorderColor #1F4E79\n  FontStyle bold\n}\nskinparam ActorBorderColor #1F4E79\nskinparam ActorBackgroundColor #EAF2FB\nskinparam shadowing false\nskinparam padding 8\nskinparam nodesep 70\nskinparam ranksep 120\nleft to right direction\n\nactor \&quot;Accountant User\&quot; as U\nrectangle \&quot;&lt;u&gt;:BillingController&lt;/u&gt;\&quot; as BC\nrectangle \&quot;&lt;u&gt;:BillingService&lt;/u&gt;\&quot; as BS\nrectangle \&quot;&lt;u&gt;accountant:Accountant&lt;/u&gt;\&quot; as AC\nrectangle \&quot;&lt;u&gt;invoice:Invoice&lt;/u&gt;\&quot; as I\nrectangle \&quot;&lt;u&gt;payment:Payment&lt;/u&gt;\&quot; as P\nrectangle \&quot;&lt;u&gt;:ConnectInvoices&lt;/u&gt;\&quot; as CI\n\nU -- BC : 1: handleProcessPayment() ▶\nBC -- BS : 2: recordPayment() ▶\nBS -- AC : 2.1: hasPermission(Billing) ▶\nBS -- BS : 2.2: findById(invoiceId)\nBS -- P : 2.3: new Payment() ▶\nBS -- I : 2.4: addPayment(payment) ▶\nI -- I : 2.4.1: updateStatus()\nBS -- CI : 2.5: write(invoices) ▶\n@enduml\n\n@startuml DispensePrescription\ntitle Communication Diagram - Dispense Prescription\nskinparam defaultFontName Arial\nskinparam defaultFontSize 18\nskinparam defaultFontColor #000000\nskinparam titleFontSize 26\nskinparam ArrowFontSize 18\nskinparam ArrowColor #1F4E79\nskinparam rectangle {\n  BackgroundColor #EAF2FB\n  BorderColor #1F4E79\n  FontStyle bold\n}\nskinparam ActorBorderColor #1F4E79\nskinparam ActorBackgroundColor #EAF2FB\nskinparam shadowing false\nskinparam padding 8\nskinparam nodesep 70\nskinparam ranksep 120\nleft to right direction\n\nactor \&quot;Pharmacist User\&quot; as U\nrectangle \&quot;&lt;u&gt;:Pharmacist&lt;/u&gt;\&quot; as PH\nrectangle \&quot;&lt;u&gt;:Prescription&lt;/u&gt;\&quot; as PR\nrectangle \&quot;&lt;u&gt;:Pharmacy&lt;/u&gt;\&quot; as PM\nrectangle \&quot;&lt;u&gt;medication:Medication&lt;/u&gt;\&quot; as M\n\nU -- PH : 1: dispensePrescription() ▶\nPH -- PR : 2: getPrescription() ▶\nPH -- PM : 3 [each item]: searchMedication(name) ▶\\n4 [each item]: checkAvailability(name, qty) ▶\\n5 [if available]: calculateCost(name, qty) ▶\\n6 [if available]: dispenseMedication(name, qty) ▶\nPM -- M : 4.1: checkAvailability(qty) ▶\\n5.1: cost(qty) ▶\\n6.1: costStock(qty) ▶\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="zdiO2W0Q_e8dvnYGu_BS-1876">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="n_0" plantUmlBaseStyle="shape=umlActor;html=1;fillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontSize=18;fontFamily=Arial;" plantUmlBaseValue="" id="zdiO2W0Q_e8dvnYGu_BS-1877">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="shape=umlActor;html=1;fillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontSize=18;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="54" width="40" x="30" y="735.05" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Receptionist User" plantUmlId="cap_1" plantUmlBaseStyle="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;whiteSpace=wrap;fontColor=#000000;fontFamily=Arial;part=1;" plantUmlBaseValue="Receptionist User" id="zdiO2W0Q_e8dvnYGu_BS-1878">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1877" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;whiteSpace=wrap;fontColor=#000000;fontFamily=Arial;part=1;" vertex="1">
+            <mxGeometry height="22" width="121" x="-40.5" y="54" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;:Receptionist&lt;/u&gt;" plantUmlId="n_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;:Receptionist&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1879">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="123" x="337.5" y="748.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;o:Operation&lt;/u&gt;" plantUmlId="n_3" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;o:Operation&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1880">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="115" x="785" y="622.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;:ConnectPatient&lt;/u&gt;" plantUmlId="n_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;:ConnectPatient&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1881">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="139" x="773" y="706.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;p:Patient&lt;/u&gt;" plantUmlId="n_5" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;p:Patient&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1882">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="96" x="794.5" y="790.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;:AppointmentManager&lt;/u&gt;" plantUmlId="n_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;:AppointmentManager&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1883">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="182" x="751.5" y="874.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;ts:TimeSlot&lt;/u&gt;" plantUmlId="n_7" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;ts:TimeSlot&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1884">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="112" x="1192.5" y="622.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;app:Appointment&lt;/u&gt;" plantUmlId="n_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;app:Appointment&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1885">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="147" x="1175" y="706.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;:ConnectAppointment&lt;/u&gt;" plantUmlId="n_9" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;:ConnectAppointment&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1886">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="174" x="1161.5" y="790.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;:ConnectFreeTimeSlots&lt;/u&gt;" plantUmlId="n_10" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" plantUmlBaseValue="&lt;u&gt;:ConnectFreeTimeSlots&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1887">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="rounded=1;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#EAF2FB;strokeColor=#1F4E79;whiteSpace=wrap;fontSize=18;shadow=0;fontColor=#000000;fontFamily=Arial;fontStyle=1;html=1;" vertex="1">
+            <mxGeometry height="49" width="190" x="1153.5" y="874.55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="1: makeNewAppointment() ▶" plantUmlId="e_11" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="1: makeNewAppointment() ▶" id="zdiO2W0Q_e8dvnYGu_BS-1888">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1877" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1879">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="2: new Operation(opName) ▶" plantUmlId="e_12" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="2: new Operation(opName) ▶" id="zdiO2W0Q_e8dvnYGu_BS-1889">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1879" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1880">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="3: read() ▶&#xa;6: write(p) [if booked] ▶" plantUmlId="e_13" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="3: read() ▶&#xa;6: write(p) [if booked] ▶" id="zdiO2W0Q_e8dvnYGu_BS-1890">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1879" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1881">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="4: addOperation(o) ▶" plantUmlId="e_14" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="4: addOperation(o) ▶" id="zdiO2W0Q_e8dvnYGu_BS-1891">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1879" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1882">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5: makeAppointment(ts, o, p, d, date) ▶" plantUmlId="e_15" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="5: makeAppointment(ts, o, p, d, date) ▶" id="zdiO2W0Q_e8dvnYGu_BS-1892">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1879" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1883">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5.1: taken() ▶" plantUmlId="e_16" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="5.1: taken() ▶" id="zdiO2W0Q_e8dvnYGu_BS-1893">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1883" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1884">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5.2: read() ▶&#xa;5.5: write(appointments) ▶" plantUmlId="e_17" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="5.2: read() ▶&#xa;5.5: write(appointments) ▶" id="zdiO2W0Q_e8dvnYGu_BS-1894">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1883" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1886">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5.3: new Appointment() ▶" plantUmlId="e_18" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="5.3: new Appointment() ▶" id="zdiO2W0Q_e8dvnYGu_BS-1895">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1883" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1885">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5.4: read() ▶&#xa;5.6: write(freeSlots) ▶" plantUmlId="e_19" plantUmlBaseStyle="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="5.4: read() ▶&#xa;5.6: write(freeSlots) ▶" id="zdiO2W0Q_e8dvnYGu_BS-1896">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1876" source="zdiO2W0Q_e8dvnYGu_BS-1883" style="strokeColor=#1F4E79;fontColor=#000000;fontSize=18;html=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=none;fontFamily=Arial;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1887">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Communication Diagram - Book Appointment" plantUmlId="title_20" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" plantUmlBaseValue="Communication Diagram - Book Appointment" id="zdiO2W0Q_e8dvnYGu_BS-1897">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1876" style="text;html=1;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="38.13" width="635" x="349.5" y="570" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="n7H0m2idMCrynzkn8_yC">
+    <mxGraphModel dx="1290" dy="773" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Invoice - State Diagram\nhide empty description\n\n[*] --&gt; UNPAID : createInvoice()\n\nUNPAID --&gt; PARTIALLY_PAID : recordPayment(amount)\\n[amount &lt; remaining]\nUNPAID --&gt; PAID : recordPayment(amount)\\n[amount = remaining]\n\nPARTIALLY_PAID --&gt; PARTIALLY_PAID : recordPayment(amount)\\n[amount &lt; remaining]\nPARTIALLY_PAID --&gt; PAID : recordPayment(amount)\\n[amount = remaining]\nPARTIALLY_PAID --&gt; PAID : applyDiscount()\\n[new total &lt;= paid]\n\nPAID --&gt; PARTIALLY_PAID : applyDiscount()\\n[new total &gt; paid]\n\nPARTIALLY_PAID --&gt; UNPAID : removePayment()\\n[save failed, no payments left]\nPAID --&gt; PARTIALLY_PAID : removePayment()\\n[save failed, some payments left]\nPAID --&gt; UNPAID : removePayment()\\n[save failed, no payments left]\n@enduml\n&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="zdiO2W0Q_e8dvnYGu_BS-1961">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="s_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="zdiO2W0Q_e8dvnYGu_BS-1962">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1961" style="ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1">
+            <mxGeometry height="20" width="20" x="588.88" y="87.45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="UNPAID" plantUmlId="s_1" plantUmlBaseStyle="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="UNPAID" id="zdiO2W0Q_e8dvnYGu_BS-1963">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1961" style="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="50" width="72" x="563.0799999999999" y="198.2" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PARTIALLY_PAID" plantUmlId="s_2" plantUmlBaseStyle="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="PARTIALLY_PAID" id="zdiO2W0Q_e8dvnYGu_BS-1964">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1961" style="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="50" width="132" x="405.33" y="513.35" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PAID" plantUmlId="s_3" plantUmlBaseStyle="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="PAID" id="zdiO2W0Q_e8dvnYGu_BS-1965">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1961" style="swimlane;collapsible=0;startSize=26;whiteSpace=wrap;align=center;html=1;fontSize=14;fontStyle=0;rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="50" width="52" x="473.32" y="811.9100000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="createInvoice()" plantUmlId="t_4" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="createInvoice()" id="zdiO2W0Q_e8dvnYGu_BS-1966">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1962" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1963">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1" y="-7" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="recordPayment(amount)&#xa;[amount &lt; remaining]" plantUmlId="t_5" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="recordPayment(amount)&#xa;[amount &lt; remaining]" id="zdiO2W0Q_e8dvnYGu_BS-1967">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1963" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1964">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="76" y="17" as="offset" />
+              <Array as="points">
+                <mxPoint x="420.45" y="349.06" />
+              </Array>
+              <mxPoint x="577.48" y="248.2" as="sourcePoint" />
+              <mxPoint x="471.83" y="513.35" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="recordPayment(amount)&#xa;[amount = remaining]" plantUmlId="t_6" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="recordPayment(amount)&#xa;[amount = remaining]" id="zdiO2W0Q_e8dvnYGu_BS-1968">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1963" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1965">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="3" y="9" as="offset" />
+              <Array as="points">
+                <mxPoint x="801.86" y="364.65999999999997" />
+                <mxPoint x="752.96" y="523.25" />
+                <mxPoint x="700.47" y="671.47" />
+              </Array>
+              <mxPoint x="606.28" y="248.2" as="sourcePoint" />
+              <mxPoint x="510.47" y="811.9100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="recordPayment(amount)&#xa;[amount &lt; remaining]" plantUmlId="t_7" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;segment=17.5;curved=1;labelPosition=right;align=left;spacingLeft=4;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="recordPayment(amount)&#xa;[amount &lt; remaining]" id="zdiO2W0Q_e8dvnYGu_BS-1969">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1964" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;segment=17.5;curved=1;labelPosition=right;align=left;spacingLeft=4;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1964">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="recordPayment(amount)&#xa;[amount = remaining]" plantUmlId="t_8" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="recordPayment(amount)&#xa;[amount = remaining]" id="zdiO2W0Q_e8dvnYGu_BS-1970">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1964" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1965">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="79" y="-15" as="offset" />
+              <Array as="points">
+                <mxPoint x="503.03999999999996" y="655.87" />
+              </Array>
+              <mxPoint x="471.83" y="564.35" as="sourcePoint" />
+              <mxPoint x="503.03999999999996" y="811.9100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="applyDiscount()&#xa;[new total &lt;= paid]" plantUmlId="t_9" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="applyDiscount()&#xa;[new total &lt;= paid]" id="zdiO2W0Q_e8dvnYGu_BS-1971">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1964" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1965">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="42" y="-12" as="offset" />
+              <Array as="points">
+                <mxPoint x="362.8" y="655.87" />
+              </Array>
+              <mxPoint x="471.83" y="564.35" as="sourcePoint" />
+              <mxPoint x="495.61" y="811.9100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="applyDiscount()&#xa;[new total &gt; paid]" plantUmlId="t_10" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="applyDiscount()&#xa;[new total &gt; paid]" id="zdiO2W0Q_e8dvnYGu_BS-1972">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1965" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1964">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="45" y="-51" as="offset" />
+              <Array as="points">
+                <mxPoint x="344.31" y="671.47" />
+                <mxPoint x="257.92" y="523.25" />
+                <mxPoint x="364.88" y="463.44" />
+              </Array>
+              <mxPoint x="488.18" y="811.9100000000001" as="sourcePoint" />
+              <mxPoint x="471.83" y="513.35" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="removePayment()&#xa;[save failed, no payments left]" plantUmlId="t_11" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="removePayment()&#xa;[save failed, no payments left]" id="zdiO2W0Q_e8dvnYGu_BS-1973">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1964" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1963">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-43" y="-145" as="offset" />
+              <Array as="points">
+                <mxPoint x="603.64" y="625.87" />
+                <mxPoint x="735.46" y="564.35" />
+                <mxPoint x="735.46" y="538.85" />
+                <mxPoint x="735.46" y="513.35" />
+                <mxPoint x="591.88" y="349.06" />
+              </Array>
+              <mxPoint x="471.83" y="564.35" as="sourcePoint" />
+              <mxPoint x="591.88" y="248.2" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="removePayment()&#xa;[save failed, some payments left]" plantUmlId="t_12" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="removePayment()&#xa;[save failed, some payments left]" id="zdiO2W0Q_e8dvnYGu_BS-1974">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1965" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1964">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="74" y="-7" as="offset" />
+              <Array as="points">
+                <mxPoint x="242.2" y="671.47" />
+                <mxPoint x="30" y="523.25" />
+                <mxPoint x="250.92000000000002" y="410.26" />
+              </Array>
+              <mxPoint x="480.75" y="811.9100000000001" as="sourcePoint" />
+              <mxPoint x="471.83" y="513.35" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="removePayment()&#xa;[save failed, no payments left]" plantUmlId="t_13" plantUmlBaseStyle="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="removePayment()&#xa;[save failed, no payments left]" id="zdiO2W0Q_e8dvnYGu_BS-1975">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1961" source="zdiO2W0Q_e8dvnYGu_BS-1965" style="endArrow=block;endFill=1;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=1;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1963">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1" y="-36" as="offset" />
+              <Array as="points">
+                <mxPoint x="924.39" y="671.47" />
+                <mxPoint x="924.39" y="523.25" />
+                <mxPoint x="924.39" y="364.65999999999997" />
+              </Array>
+              <mxPoint x="517.9" y="811.9100000000001" as="sourcePoint" />
+              <mxPoint x="620.6800000000001" y="248.2" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Invoice - State Diagram" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Invoice - State Diagram" id="zdiO2W0Q_e8dvnYGu_BS-1976">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1961" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="24" width="182" x="429.205" y="50" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

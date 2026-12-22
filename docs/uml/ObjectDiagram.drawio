@@ -1,0 +1,110 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="n7H0m2idMCrynzkn8_yC">
+    <mxGraphModel dx="1290" dy="773" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml ObjectDiagram\ntitle Object Diagram - Invoice After a Partial Payment\n\nskinparam defaultFontName Arial\nskinparam defaultFontSize 18\nskinparam defaultFontColor #000000\nskinparam titleFontSize 26\nskinparam objectFontSize 19\nskinparam objectFontStyle bold\nskinparam objectAttributeFontSize 17\nskinparam objectBackgroundColor #EAF2FB\nskinparam objectBorderColor #1F4E79\nskinparam ArrowColor #1F4E79\nskinparam ArrowFontSize 17\nskinparam shadowing false\nskinparam nodesep 70\nskinparam ranksep 90\n\nobject \&quot;&lt;u&gt;billingService : BillingService&lt;/u&gt;\&quot; as service {\n  invoiceCounter = 1\n}\n\nobject \&quot;&lt;u&gt;storage : ConnectInvoices&lt;/u&gt;\&quot; as storage\n\nobject \&quot;&lt;u&gt;invoice1 : Invoice&lt;/u&gt;\&quot; as invoice {\n  invoiceId = \&quot;INV-2026-0001\&quot;\n  patientId = \&quot;P-1001\&quot;\n  patientName = \&quot;Mona Hassan\&quot;\n  createdAt = 2026-12-22T10:00\n  discount = 61.00\n  status = PARTIALLY_PAID\n}\n\nobject \&quot;&lt;u&gt;item1 : InvoiceItem&lt;/u&gt;\&quot; as item1 {\n  description = \&quot;Consultation Fee\&quot;\n  quantity = 1\n  unitPrice = 250.00\n}\n\nobject \&quot;&lt;u&gt;item2 : InvoiceItem&lt;/u&gt;\&quot; as item2 {\n  description = \&quot;X-Ray\&quot;\n  quantity = 1\n  unitPrice = 360.00\n}\n\nobject \&quot;&lt;u&gt;payment1 : Payment&lt;/u&gt;\&quot; as payment {\n  paymentId = \&quot;PAY-3F9A2C1B\&quot;\n  invoiceId = \&quot;INV-2026-0001\&quot;\n  amount = 200.00\n  paymentType = CASH\n  paymentDate = 2026-12-22T10:15\n}\n\nservice -right- storage : storage\nservice -down- invoice : invoices\ninvoice -down- item1 : items\ninvoice -down- item2 : items\ninvoice -down- payment : payments\n\nnote right of invoice\n  Calculated, not stored:\n  subtotal = 610.00\n  total = 549.00\n  paid = 200.00\n  remaining = 349.00\nend note\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="zdiO2W0Q_e8dvnYGu_BS-1941">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;billingService : BillingService&lt;/u&gt;" plantUmlId="obj_0" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;billingService : BillingService&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1942">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="52.043" width="264.4095142857142" x="185.25925357142864" y="212.99" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="invoiceCounter = 1" plantUmlId="oattr_1" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" plantUmlBaseValue="invoiceCounter = 1" id="zdiO2W0Q_e8dvnYGu_BS-1943">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1942" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" vertex="1">
+            <mxGeometry height="28.0215" width="264.4095142857142" y="24.0215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;storage : ConnectInvoices&lt;/u&gt;" plantUmlId="obj_2" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;storage : ConnectInvoices&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1944">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="40.0215" width="238.75189999999998" x="533.6687678571428" y="219.00075" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;invoice1 : Invoice&lt;/u&gt;" plantUmlId="obj_3" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;invoice1 : Invoice&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1945">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="152.15050000000002" width="293.19833571428563" x="332.2407928571429" y="343.033" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="invoiceId = &quot;INV-2026-0001&quot;&#xa;patientId = &quot;P-1001&quot;&#xa;patientName = &quot;Mona Hassan&quot;&#xa;createdAt = 2026-12-22T10:00&#xa;discount = 61.00&#xa;status = PARTIALLY_PAID" plantUmlId="oattr_4" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" plantUmlBaseValue="invoiceId = &quot;INV-2026-0001&quot;&#xa;patientId = &quot;P-1001&quot;&#xa;patientName = &quot;Mona Hassan&quot;&#xa;createdAt = 2026-12-22T10:00&#xa;discount = 61.00&#xa;status = PARTIALLY_PAID" id="zdiO2W0Q_e8dvnYGu_BS-1946">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1945" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" vertex="1">
+            <mxGeometry height="128.12900000000002" width="293.19833571428563" y="24.0215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;item1 : InvoiceItem&lt;/u&gt;" plantUmlId="obj_5" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;item1 : InvoiceItem&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1947">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="92.086" width="297.9783714285714" x="30" y="593.205" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="description = &quot;Consultation Fee&quot;&#xa;quantity = 1&#xa;unitPrice = 250.00" plantUmlId="oattr_6" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" plantUmlBaseValue="description = &quot;Consultation Fee&quot;&#xa;quantity = 1&#xa;unitPrice = 250.00" id="zdiO2W0Q_e8dvnYGu_BS-1948">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1947" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" vertex="1">
+            <mxGeometry height="68.0645" width="297.9783714285714" y="24.0215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;item2 : InvoiceItem&lt;/u&gt;" plantUmlId="obj_7" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;item2 : InvoiceItem&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1949">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="92.086" width="204.76105714285714" x="362.9783714285714" y="593.205" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="description = &quot;X-Ray&quot;&#xa;quantity = 1&#xa;unitPrice = 360.00" plantUmlId="oattr_8" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" plantUmlBaseValue="description = &quot;X-Ray&quot;&#xa;quantity = 1&#xa;unitPrice = 360.00" id="zdiO2W0Q_e8dvnYGu_BS-1950">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1949" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" vertex="1">
+            <mxGeometry height="68.0645" width="204.76105714285714" y="24.0215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;u&gt;payment1 : Payment&lt;/u&gt;" plantUmlId="obj_9" plantUmlBaseStyle="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" plantUmlBaseValue="&lt;u&gt;payment1 : Payment&lt;/u&gt;" id="zdiO2W0Q_e8dvnYGu_BS-1951">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="swimlane;collapsible=0;startSize=24.0215;rounded=0;whiteSpace=wrap;fontStyle=1;fontSize=17;align=center;fillColor=#EAF2FB;swimlaneFillColor=#EAF2FB;strokeColor=#1F4E79;shadow=0;fontColor=#000000;fontFamily=Arial;html=1;" vertex="1">
+            <mxGeometry height="132.129" width="324.9404928571429" x="602.7394285714286" y="573.1835000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="paymentId = &quot;PAY-3F9A2C1B&quot;&#xa;invoiceId = &quot;INV-2026-0001&quot;&#xa;amount = 200.00&#xa;paymentType = CASH&#xa;paymentDate = 2026-12-22T10:15" plantUmlId="oattr_10" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" plantUmlBaseValue="paymentId = &quot;PAY-3F9A2C1B&quot;&#xa;invoiceId = &quot;INV-2026-0001&quot;&#xa;amount = 200.00&#xa;paymentType = CASH&#xa;paymentDate = 2026-12-22T10:15" id="zdiO2W0Q_e8dvnYGu_BS-1952">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1951" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=17;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontStyle=1;" vertex="1">
+            <mxGeometry height="108.10749999999999" width="324.9404928571429" y="24.0215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="storage" plantUmlId="l_12" plantUmlBaseStyle="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="storage" id="zdiO2W0Q_e8dvnYGu_BS-1953">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1941" source="zdiO2W0Q_e8dvnYGu_BS-1942" style="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1944">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="invoices" plantUmlId="l_13" plantUmlBaseStyle="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="invoices" id="zdiO2W0Q_e8dvnYGu_BS-1954">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1941" source="zdiO2W0Q_e8dvnYGu_BS-1942" style="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1945">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="items" plantUmlId="l_14" plantUmlBaseStyle="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="items" id="zdiO2W0Q_e8dvnYGu_BS-1955">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1941" source="zdiO2W0Q_e8dvnYGu_BS-1945" style="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1947">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="items" plantUmlId="l_15" plantUmlBaseStyle="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="items" id="zdiO2W0Q_e8dvnYGu_BS-1956">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1941" source="zdiO2W0Q_e8dvnYGu_BS-1945" style="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1949">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="payments" plantUmlId="l_16" plantUmlBaseStyle="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="payments" id="zdiO2W0Q_e8dvnYGu_BS-1957">
+          <mxCell edge="1" parent="zdiO2W0Q_e8dvnYGu_BS-1941" source="zdiO2W0Q_e8dvnYGu_BS-1945" style="endArrow=none;strokeColor=#1F4E79;fontColor=#000000;fontSize=17;html=1;rounded=0;fontFamily=Arial;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="zdiO2W0Q_e8dvnYGu_BS-1951">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Calculated, not stored:&#xa;subtotal = 610.00&#xa;total = 549.00&#xa;paid = 200.00&#xa;remaining = 349.00" plantUmlId="note_11" plantUmlBaseStyle="shape=note;size=14;fillColor=#FEFFDD;strokeColor=#181818;fontSize=18;whiteSpace=wrap;align=left;spacingLeft=4;shadow=0;fontColor=#000000;fontFamily=Arial;" plantUmlBaseValue="Calculated, not stored:&#xa;subtotal = 610.00&#xa;total = 549.00&#xa;paid = 200.00&#xa;remaining = 349.00" id="zdiO2W0Q_e8dvnYGu_BS-1958">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="shape=note;size=14;fillColor=#FEFFDD;strokeColor=#181818;fontSize=18;whiteSpace=wrap;align=left;spacingLeft=4;shadow=0;fontColor=#000000;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="86.55" width="165" x="660.44" y="375.83000000000004" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="noteptr_17" plantUmlBaseStyle="shape=triangle;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;shadow=0;fontColor=#000000;fontSize=18;fontFamily=Arial;direction=west;part=1;" plantUmlBaseValue="" id="zdiO2W0Q_e8dvnYGu_BS-1959">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1958" style="shape=triangle;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;shadow=0;fontColor=#000000;fontSize=18;fontFamily=Arial;direction=west;part=1;" vertex="1">
+            <mxGeometry height="8" width="36" x="-35" y="39.28" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Object Diagram - Invoice After a Partial Payment" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" plantUmlBaseValue="Object Diagram - Invoice After a Partial Payment" id="zdiO2W0Q_e8dvnYGu_BS-1960">
+          <mxCell parent="zdiO2W0Q_e8dvnYGu_BS-1941" style="text;html=1;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;fontFamily=Arial;" vertex="1">
+            <mxGeometry height="39" width="666" x="145.83996071428572" y="160" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
