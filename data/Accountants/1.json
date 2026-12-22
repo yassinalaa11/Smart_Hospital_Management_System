@@ -1,0 +1,10 @@
+{
+  "Name" : "hamido",
+  "Age" : 25,
+  "gender" : "Male",
+  "LogedIn" : false,
+  "Salary" : 2000.0,
+  "UserName" : "hamido1@yahoo.com",
+  "Password" : "5555",
+  "id" : 1
+}

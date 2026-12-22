@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ConsultationController" spacing="18" styleClass="consultation-root" stylesheets="@../Style/Style.css">
+    <padding><Insets top="20" right="22" bottom="20" left="22"/></padding>
+    <HBox styleClass="card" alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label fx:id="lblHeaderPatient" text="No patient selected" styleClass="page-title"/>
+            <Label fx:id="lblHeaderMeta" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="patientSelectCombo" prefWidth="210" promptText="Select Patient..."/>
+        <Button fx:id="btnVitalsView" text="Vital Signs" styleClass="btn-tab-active" onAction="#handleShowVitals"/>
+        <Button fx:id="btnHistory" text="History" styleClass="btn-secondary" onAction="#handleShowHistory"/>
+        <Button fx:id="btnPrescription" text="Prescription" styleClass="btn-secondary" onAction="#handleShowPrescription"/>
+        <Button fx:id="btnCompleteVisit" text="Complete Visit" styleClass="btn-primary" onAction="#handleCompleteVisit"/>
+    </HBox>
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" prefWidth="300" minWidth="270" spacing="14">
+            <Label text="Patient Summary" styleClass="section-title"/>
+            <VBox styleClass="allergy-box" spacing="3">
+                <Label text="Allergies" styleClass="allergy-title"/>
+                <Label fx:id="lblAllergies" text="-" styleClass="allergy-value" wrapText="true"/>
+            </VBox>
+            <Separator/>
+            <VBox spacing="6" VBox.vgrow="ALWAYS">
+                <Label text="Previous Visits" styleClass="kpi-label"/>
+                <ListView fx:id="historyListView" VBox.vgrow="ALWAYS" prefHeight="180"/>
+            </VBox>
+            <Separator/>
+            <VBox spacing="6" prefHeight="160">
+                <Label text="Current Prescription" styleClass="kpi-label"/>
+                <ListView fx:id="summaryMedicationsListView" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </VBox>
+        <StackPane HBox.hgrow="ALWAYS">
+            <VBox fx:id="vitalsPane" styleClass="card" spacing="16">
+                <Label text="Vital Signs" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox styleClass="vital-card" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Blood Pressure" styleClass="kpi-label"/>
+                        <TextField fx:id="bpField" promptText="120/80 mmHg"/>
+                    </VBox>
+                    <VBox styleClass="vital-card" spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Heart Rate" styleClass="kpi-label"/>
+                        <TextField fx:id="hrField" promptText="76 bpm"/>
+                    </VBox>
+                    <VBox styleClass="vital-card" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Temperature" styleClass="kpi-label"/>
+                        <TextField fx:id="tempField" promptText="36.6 C"/>
+                    </VBox>
+                    <VBox styleClass="vital-card" spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Oxygen (SpO2)" styleClass="kpi-label"/>
+                        <TextField fx:id="o2Field" promptText="98%"/>
+                    </VBox>
+                </GridPane>
+                <VBox spacing="5">
+                    <Label text="Diagnosis" styleClass="field-label"/>
+                    <TextField fx:id="diagnosisField" promptText="Enter diagnosis or search condition..."/>
+                </VBox>
+                <VBox spacing="5" VBox.vgrow="ALWAYS">
+                    <Label text="Clinical Notes &amp; Lab Requests" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" prefRowCount="4" wrapText="true" VBox.vgrow="ALWAYS" promptText="Add consultation notes..."/>
+                </VBox>
+            </VBox>
+            <VBox fx:id="historyPane" styleClass="card" spacing="14" visible="false">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Full Patient History" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="historySearchField" prefWidth="240" promptText="Filter by date, diagnosis, doctor..."/>
+                </HBox>
+                <ListView fx:id="fullHistoryListView" VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="vital-card" spacing="6">
+                    <Label text="Selected Visit Details" styleClass="kpi-label"/>
+                    <TextArea fx:id="historyDetailsArea" editable="false" wrapText="true" prefRowCount="4" promptText="Select a visit from the list..."/>
+                </VBox>
+            </VBox>
+            <VBox fx:id="prescriptionPane" styleClass="card" spacing="16" visible="false">
+                <Label text="Prescription Builder" styleClass="section-title"/>
+                <HBox spacing="16" VBox.vgrow="ALWAYS">
+                    <VBox spacing="12" HBox.hgrow="ALWAYS">
+                        <Label text="Select Medication(s)" styleClass="field-label"/>
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="med-scroll-pane">
+                            <VBox fx:id="medicationCheckBoxList" spacing="10">
+                                <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+                            </VBox>
+                        </ScrollPane>
+                        <HBox spacing="10" alignment="BOTTOM_LEFT">
+                            <VBox spacing="4">
+                                <Label text="Quantity" styleClass="field-label"/>
+                                <Spinner fx:id="quantitySpinner" prefWidth="90"/>
+                            </VBox>
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Dosage Instructions" styleClass="field-label"/>
+                                <TextField fx:id="dosageField" promptText="e.g. twice a day after meals"/>
+                            </VBox>
+                            <Button text="+ Add" styleClass="btn-primary" onAction="#handleAddMedication"/>
+                        </HBox>
+                    </VBox>
+                    <VBox spacing="8" prefWidth="260">
+                        <Label text="Prescription" styleClass="field-label"/>
+                        <ListView fx:id="prescriptionListView" VBox.vgrow="ALWAYS"/>
+                        <Button text="Remove Selected" styleClass="btn-secondary" onAction="#handleRemoveMedication"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </HBox>
+</VBox>

@@ -1,0 +1,45 @@
+{
+  "Name" : "hasnaa",
+  "Age" : 28,
+  "gender" : "Female",
+  "LogedIn" : false,
+  "Salary" : 10000.0,
+  "UserName" : "hasnaa1@yahoo.com",
+  "Password" : "3333",
+  "ID" : 2,
+  "timeSlots" : [ {
+    "Booked" : false,
+    "Start" : "10:00:00",
+    "End" : "11:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "11:00:00",
+    "End" : "12:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "12:00:00",
+    "End" : "13:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "13:00:00",
+    "End" : "14:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "14:00:00",
+    "End" : "15:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "15:00:00",
+    "End" : "16:00:00"
+  } ],
+  "patients" : {
+    "day" : null,
+    "waiting" : [ ],
+    "checkedIn" : [ ],
+    "called" : 0
+  },
+  "start" : "10:00:00",
+  "end" : "16:00:00",
+  "currentPatientId" : null,
+  "Active" : true
+}

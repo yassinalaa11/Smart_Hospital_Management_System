@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox fx:controller="controller.LoginController" prefHeight="620" prefWidth="960" styleClass="login-root" stylesheets="@../Style/Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- Left Brand Section -->
+    <VBox alignment="CENTER_LEFT" prefWidth="440" spacing="20" styleClass="brand-pane">
+        <VBox VBox.vgrow="ALWAYS" />
+
+        <VBox alignment="CENTER_LEFT" spacing="18">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <!-- White Badge with Olive Balto Lab Coat Icon -->
+                <StackPane styleClass="login-logo-badge">
+                    <Group scaleX="0.72" scaleY="0.72">
+                        <Pane prefHeight="64" prefWidth="64">
+                            <SVGPath content="M 22 8 L 10 15 Q 6 18 6 23 L 6 52 Q 6 57 11 57 L 53 57 Q 58 57 58 52 L 58 23 Q 58 18 54 15 L 42 8 L 32 31 Z" fill="#4F6D52" />
+                            <SVGPath content="M 22 8 L 16 17 L 23 22 L 19 26 L 32 34 M 42 8 L 48 17 L 41 22 L 45 26 L 32 34 M 32 34 L 32 57" fill="transparent" stroke="#FFFFFF" strokeWidth="2.4" />
+                            <SVGPath content="M 43.5 39 H 46.5 V 43.5 H 51 V 46.5 H 46.5 V 51 H 43.5 V 46.5 H 39 V 43.5 H 43.5 Z" fill="#FFFFFF" />
+                        </Pane>
+                    </Group>
+                </StackPane>
+
+                <VBox alignment="CENTER_LEFT" spacing="2">
+                    <Label styleClass="brand-title" text="Balto" />
+                    <Label styleClass="brand-subtitle" text="HOSPITAL SYSTEM" />
+                </VBox>
+            </HBox>
+
+            <!-- Amber-Gold Accent Line -->
+            <Region maxWidth="310" prefHeight="2.5" styleClass="brand-accent-line" />
+        </VBox>
+
+        <VBox alignment="BOTTOM_LEFT" VBox.vgrow="ALWAYS">
+            <Label styleClass="brand-footer" text="Balto Hospital Platform • Secure Connection" />
+        </VBox>
+    </VBox>
+
+    <!-- Right White Login Card Section -->
+    <StackPane styleClass="form-pane" HBox.hgrow="ALWAYS">
+        <VBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="420" spacing="20" styleClass="login-card">
+            <VBox spacing="4">
+                <Label styleClass="card-title" text="Welcome Back" />
+                <Label styleClass="card-subtitle" text="Sign in to access your workspace" />
+            </VBox>
+
+            <VBox spacing="16">
+                <VBox spacing="6">
+                    <Label styleClass="field-label" text="Username" />
+                    <TextField fx:id="usernameField" promptText="Enter your username" styleClass="login-input" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label styleClass="field-label" text="Password" />
+                    <PasswordField fx:id="passwordField" onAction="#handleLogin" promptText="Enter your password" styleClass="login-input" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label styleClass="field-label" text="Role" />
+                    <ComboBox fx:id="roleComboBox" maxWidth="1.7976931348623157E308" promptText="Select your role" styleClass="login-combo" />
+                </VBox>
+
+                <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" />
+
+                <Button fx:id="loginButton" onAction="#handleLogin" maxWidth="1.7976931348623157E308" styleClass="btn-login-primary" text="Sign In to Balto →" />
+            </VBox>
+        </VBox>
+    </StackPane>
+</HBox>

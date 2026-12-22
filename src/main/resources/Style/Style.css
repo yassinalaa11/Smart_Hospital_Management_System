@@ -1,0 +1,946 @@
+/* =========================================================
+   Balto Hospital Management System - Warm Beige & Olive UI
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "System", sans-serif;
+    -fx-background-color: #F2ECE0;
+    -fx-text-fill: #2B2620;
+}
+
+/* =========================================================
+   1. SIDEBAR (MainLayout)
+   ========================================================= */
+.sidebar {
+    -fx-background-color: #DFD5C2;
+    -fx-border-color: transparent #CFC3AC transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 22 16 20 16;
+}
+
+.brand-badge {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+    -fx-effect: dropshadow(gaussian, rgba(43, 38, 32, 0.10), 8, 0, 0, 2);
+}
+
+.brand-badge-text {
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.sidebar .brand-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.sidebar .brand-subtitle {
+    -fx-text-fill: #6B6153;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+/* Navigation Buttons */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3A332A;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 10 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(79, 109, 82, 0.12);
+    -fx-text-fill: #2B2620;
+}
+
+.nav-button-active {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 10 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(79, 109, 82, 0.28), 10, 0, 0, 3);
+}
+
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #3A332A;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-button-active .nav-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+/* Sidebar User Profile Card */
+.user-profile-card {
+    -fx-background-color: #EFE9DC;
+    -fx-border-color: #CFC3AC;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+.avatar-circle {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-background-radius: 18;
+}
+
+.sidebar-role-badge {
+    -fx-background-color: #DCE5D8;
+    -fx-text-fill: #355739;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 9;
+    -fx-background-radius: 10;
+}
+
+.btn-signout {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D2C6B2;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.btn-signout:hover {
+    -fx-background-color: #FDF3F0;
+    -fx-border-color: #D98B70;
+    -fx-text-fill: #A64B2A;
+}
+
+.micro-label {
+    -fx-text-fill: #756B5D;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   2. TOP BAR (MainLayout)
+   ========================================================= */
+.topbar {
+    -fx-background-color: #EFE9DC;
+    -fx-border-color: transparent transparent #DDD3C0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 24;
+}
+
+.status-pill {
+    -fx-background-color: #E3EDE4;
+    -fx-border-color: #BFD4C1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-text-fill: #355739;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+}
+
+.role-pill {
+    -fx-background-color: #E7DEC9;
+    -fx-border-color: #D2C5AC;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-text-fill: #4A4035;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+}
+
+.icon-circle-btn {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D8CEBC;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-cursor: hand;
+}
+
+.icon-circle-btn:hover {
+    -fx-background-color: #F7F2E8;
+}
+
+/* =========================================================
+   3. DASHBOARD & CARDS
+   ========================================================= */
+.page-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #6E6558;
+    -fx-font-size: 13px;
+}
+
+.section-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #DDD3C0;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(43, 38, 32, 0.06), 14, 0, 0, 4);
+}
+
+/* KPI Cards with Olive Accent Left Strip */
+.kpi-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #DDD3C0 #DDD3C0 #DDD3C0 #4F6D52;
+    -fx-border-width: 1 1 1 4;
+    -fx-border-radius: 14;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(43, 38, 32, 0.06), 12, 0, 0, 3);
+}
+
+.kpi-label {
+    -fx-text-fill: #5C5347;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.kpi-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.kpi-delta {
+    -fx-background-color: #F7ECD8;
+    -fx-text-fill: #A46E24;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+.kpi-sub {
+    -fx-text-fill: #7E7467;
+    -fx-font-size: 12px;
+}
+
+/* =========================================================
+   4. BUTTONS & TOGGLES
+   ========================================================= */
+.btn-primary {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 16;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3F5A42;
+}
+
+.btn-secondary {
+    -fx-background-color: #EAE2D2;
+    -fx-text-fill: #3A332A;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #DDD2BD;
+}
+
+.btn-outline {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBBFA8;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: #3A332A;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #F5EFE4;
+    -fx-border-color: #4F6D52;
+}
+
+.btn-danger {
+    -fx-background-color: #FDECEC;
+    -fx-border-color: #F2B8B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #FADADA;
+}
+
+.pill-toggle {
+    -fx-background-color: #F2ECE0;
+    -fx-text-fill: #5C5347;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.pill-toggle:hover {
+    -fx-background-color: #E5DCCB;
+}
+
+.pill-toggle-active {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+/* =========================================================
+   5. CHARTS & PROGRESS BAR
+   ========================================================= */
+.chart {
+    -fx-padding: 4;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #ECE5D8;
+}
+
+.axis {
+    -fx-tick-label-fill: #756B5D;
+    -fx-font-size: 11px;
+}
+
+/* Area Chart (Revenue) */
+.default-color0.chart-series-area-line {
+    -fx-stroke: #4F6D52;
+    -fx-stroke-width: 2.5px;
+}
+
+.default-color0.chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom, rgba(79, 109, 82, 0.45), rgba(79, 109, 82, 0.04));
+}
+
+.default-color0.chart-area-symbol {
+    -fx-background-color: #4F6D52, #FFFFFF;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5px;
+    -fx-padding: 4px;
+}
+
+/* Bar Chart (Patient Overview) */
+.default-color0.chart-bar {
+    -fx-bar-fill: #4F6D52;
+    -fx-background-radius: 5 5 0 0;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: #C89242;
+    -fx-background-radius: 5 5 0 0;
+}
+
+/* Progress Bar (Bed Occupancy) */
+.progress-bar > .track {
+    -fx-background-color: #E8E0D0;
+    -fx-background-radius: 6;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #4F6D52;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+}
+
+/* =========================================================
+   6. FORM CONTROLS, TABLES, TABS, DIALOGS & BADGES
+   ========================================================= */
+.text-field, .password-field, .combo-box, .text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D2C6B2;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #2B2620;
+    -fx-prompt-text-fill: #9A8F80;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .text-area:focused {
+    -fx-border-color: #4F6D52;
+}
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDD3C0;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #EFE9DC;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #4A4035;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E3EDE4;
+    -fx-text-fill: #2B2620;
+}
+
+.scroll-pane {
+    -fx-background-color: #F2ECE0;
+    -fx-background: #F2ECE0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #F2ECE0;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #EAE2D2;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #DFD5C2;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 16;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #4F6D52;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #3A332A;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.dialog-pane {
+    -fx-background-color: #F2ECE0;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #DFD5C2;
+}
+
+.badge-success, .badge-ongoing {
+    -fx-background-color: #E3EDE4;
+    -fx-text-fill: #355739;
+    -fx-padding: 3 10;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-size: 11.5px;
+}
+
+.badge-warning, .badge-waiting, .badge-scheduled {
+    -fx-background-color: #F7ECD8;
+    -fx-text-fill: #9A641B;
+    -fx-padding: 3 10;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-size: 11.5px;
+}
+
+.badge-danger {
+    -fx-background-color: #FDECEC;
+    -fx-text-fill: #B3261E;
+    -fx-padding: 3 10;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-size: 11.5px;
+}
+
+/* =========================================================
+   7. BALTO WARM BEIGE LOGIN SCREEN (Matched with Dashboard)
+   ========================================================= */
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #F2ECE0, #E5DCCB, #D9CEB8);
+    -fx-font-family: "Segoe UI", "System", sans-serif;
+}
+
+.brand-pane {
+    -fx-padding: 48 36 32 56;
+}
+
+.login-logo-badge {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-min-width: 68;
+    -fx-min-height: 68;
+    -fx-max-width: 68;
+    -fx-max-height: 68;
+    -fx-effect: dropshadow(gaussian, rgba(43, 38, 32, 0.12), 16, 0, 0, 4);
+}
+
+.login-root .brand-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.login-root .brand-subtitle {
+    -fx-text-fill: #6B6153;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.brand-accent-line {
+    -fx-background-color: #C89242;
+    -fx-background-radius: 2;
+}
+
+.brand-footer {
+    -fx-text-fill: #6B6153;
+    -fx-font-size: 12px;
+}
+
+.form-pane {
+    -fx-padding: 36 48 36 20;
+}
+
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-border-color: #4F6D52 #D8CEBC #D8CEBC #D8CEBC;
+    -fx-border-width: 5 1 1 1;
+    -fx-border-radius: 16;
+    -fx-padding: 36 38;
+    -fx-effect: dropshadow(gaussian, rgba(43, 38, 32, 0.12), 28, 0.1, 0, 8);
+}
+
+.card-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.card-subtitle {
+    -fx-text-fill: #6E6558;
+    -fx-font-size: 13.5px;
+}
+
+.field-label {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.login-input, .login-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D2C6B2;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #2B2620;
+    -fx-prompt-text-fill: #9A8F80;
+    -fx-pref-height: 42px;
+    -fx-font-size: 13.5px;
+    -fx-padding: 0 12;
+}
+
+.login-input:focused, .login-combo:focused {
+    -fx-border-color: #4F6D52;
+    -fx-border-width: 1.5;
+}
+
+.login-combo .list-cell {
+    -fx-text-fill: #2B2620;
+    -fx-background-color: transparent;
+}
+
+.login-combo .list-view .list-cell {
+    -fx-text-fill: #2B2620;
+    -fx-background-color: #FFFFFF;
+}
+
+.login-combo .list-view .list-cell:hover {
+    -fx-background-color: #E3EDE4;
+}
+
+.btn-login-primary {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 44px;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.btn-login-primary:hover {
+    -fx-background-color: #3F5A42;
+}
+
+.error-label {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 12.5px;
+}
+
+.week-day-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3A332A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.week-day-btn:hover {
+    -fx-background-color: #EFE9DC;
+}
+
+.week-day-btn-active {
+    -fx-background-color: #4F6D52;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+/* =========================================================
+   8. APPOINTMENTS & SCHEDULE
+   ========================================================= */
+.dept-header {
+    -fx-background-color: #E8E0D0;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+}
+
+.dept-count-pill {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10;
+    -fx-background-radius: 12;
+}
+
+.doctor-header-box {
+    -fx-background-color: #F7F3EA;
+    -fx-border-color: #DDD3C0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 11 14;
+}
+
+.slot-available {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDD3C0;
+    -fx-border-width: 1;
+    -fx-border-style: dashed;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 9 14;
+    -fx-cursor: hand;
+}
+
+.slot-available:hover {
+    -fx-background-color: #F2F7F3;
+    -fx-border-color: #4F6D52;
+}
+
+.slot-booked {
+    -fx-background-color: #FDF6E7;
+    -fx-border-color: #E3C288;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 9 14;
+    -fx-cursor: hand;
+}
+
+.slot-booked:hover {
+    -fx-background-color: #F9EBD0;
+    -fx-border-color: #C89242;
+}
+
+.slot-completed {
+    -fx-background-color: #EBF2EC;
+    -fx-border-color: #BFD4C1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 9 14;
+}
+/* =========================================================
+   9. BILLING & PAYMENTS
+   ========================================================= */
+.billing-root {
+    -fx-background-color: #F2ECE0;
+}
+
+.billing-header {
+    -fx-background-color: #EFE9DC;
+    -fx-border-color: transparent transparent #DDD3C0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 22;
+}
+
+.invoice-status-pill {
+    -fx-background-color: #EAE2D2;
+    -fx-border-color: #D2C5AC;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-text-fill: #4A4035;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14;
+}
+
+.billing-list {
+    -fx-background-color: #FAF7F0;
+    -fx-border-color: #DDD3C0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 4;
+}
+
+.billing-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2B2620;
+    -fx-padding: 8 10;
+    -fx-background-radius: 8;
+}
+
+.billing-list .list-cell:filled:hover {
+    -fx-background-color: #EFE9DC;
+}
+
+.billing-list .list-cell:filled:selected {
+    -fx-background-color: #E3EDE4;
+    -fx-text-fill: #2B2620;
+    -fx-font-weight: bold;
+}
+
+.summary-label {
+    -fx-text-fill: #6E6558;
+    -fx-font-size: 13px;
+}
+
+.summary-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-discount {
+    -fx-text-fill: #A46E24;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-total-label, .summary-total-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.summary-paid {
+    -fx-text-fill: #355739;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-remaining {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.consultation-root {
+    -fx-background-color: #EFECE4;
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.card-box {
+    -fx-background-color: #FAF9F5;
+    -fx-background-radius: 14;
+    -fx-border-color: #DDD6C7;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.sub-card {
+    -fx-background-color: #F4F1EA;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2DDD2;
+    -fx-border-radius: 10;
+}
+
+.patient-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242925;
+}
+
+.patient-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B706B;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242925;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3F4741;
+}
+
+/* Primary Action Button (Balto Forest Green) */
+.btn-primary {
+    -fx-background-color: #4A6B53;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #3D5945;
+}
+
+/* Top Section Switcher Buttons */
+.tab-btn {
+    -fx-background-color: #E5DFD3;
+    -fx-text-fill: #3A423C;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.tab-btn:hover {
+    -fx-background-color: #D8D0C0;
+}
+.tab-btn-active {
+    -fx-background-color: #4A6B53;
+    -fx-text-fill: white;
+}
+
+/* Vital Signs Tiles */
+.vital-tile {
+    -fx-background-color: #F4F1EA;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2DDD2;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+
+.allergy-box {
+    -fx-background-color: #FCECEC;
+    -fx-border-color: #F3C2C2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.allergy-title {
+    -fx-text-fill: #B42318;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.allergy-value {
+    -fx-text-fill: #242925;
+    -fx-font-weight: bold;
+}
+
+/* Inputs & Tables */
+.balto-input, .balto-textarea, .balto-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5CEBF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+}
+.balto-input:focused, .balto-textarea:focused {
+    -fx-border-color: #4A6B53;
+}
+
+.balto-table, .balto-list {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDD6C7;
+    -fx-border-radius: 8;
+}
+
+.transparent-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}

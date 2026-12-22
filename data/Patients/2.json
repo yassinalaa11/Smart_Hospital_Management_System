@@ -1,0 +1,22 @@
+{
+  "patientID" : 2,
+  "name" : "madam yassin",
+  "phone" : "01111111111",
+  "address" : "louran",
+  "dateOfBirth" : "2026-01-01",
+  "active" : true,
+  "history" : [ {
+    "date" : "2026-12-22",
+    "DoctorName" : "Jana",
+    "DoctorId" : 3,
+    "diagnosis" : "cough",
+    "clinicalNotes" : "",
+    "prescription" : "Amoxicillin 500mg x2",
+    "bloodPressure" : "",
+    "heartRate" : "",
+    "temperature" : "",
+    "oxygen" : ""
+  } ],
+  "operations" : [ ],
+  "allergies" : ""
+}

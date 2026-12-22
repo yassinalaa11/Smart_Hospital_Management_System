@@ -1,0 +1,10 @@
+{
+  "Name" : "lobna",
+  "Age" : 23,
+  "gender" : "Female",
+  "LogedIn" : false,
+  "Salary" : 16000.0,
+  "UserName" : "lobna1@yahoo.com",
+  "Password" : "6666",
+  "ID" : 1
+}

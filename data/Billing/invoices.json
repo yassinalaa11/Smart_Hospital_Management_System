@@ -1,0 +1,20 @@
+[ {
+  "invoiceId" : "INV-2026-0001",
+  "patientId" : "P-2",
+  "patientName" : "madam yassin",
+  "createdAt" : "2026-12-22T07:32:24.7480248",
+  "items" : [ {
+    "description" : "check_up (Appointment #2)",
+    "quantity" : 1,
+    "unitPrice" : 250.0
+  } ],
+  "discount" : 0.0,
+  "payments" : [ {
+    "paymentId" : "PAY-27295148",
+    "invoiceId" : "INV-2026-0001",
+    "amount" : 250.0,
+    "paymentType" : "CARD",
+    "paymentDate" : "2026-12-22T07:38:24.9832854"
+  } ],
+  "status" : "PAID"
+} ]

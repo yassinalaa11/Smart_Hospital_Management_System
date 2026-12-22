@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720" prefWidth="1120"
+            style="-fx-background-color: #EFECE4; -fx-font-family: 'Segoe UI';"
+            stylesheets="@../Style/Style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReportsController">
+
+    <!-- Header -->
+    <top>
+        <VBox spacing="12"
+              style="-fx-background-color: #FAF9F5; -fx-border-color: #DDD6C7; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="16" right="24" bottom="14" left="24"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2">
+                    <Label text="Billing &amp; Revenue Reports"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #242925;"/>
+                    <Label text="Balto Hospital System • Live metrics from BillingService"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B706B;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="feedbackLabel" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #B42318;"/>
+            </HBox>
+
+            <!-- Filter Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="searchField" promptText="Search ID or patient..." prefWidth="200"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 10;"/>
+                <ComboBox fx:id="statusFilterCombo" prefWidth="145"
+                          style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <Label text="From:" style="-fx-text-fill: #3F4741; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="fromDatePicker" prefWidth="140"
+                            style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <Label text="To:" style="-fx-text-fill: #3F4741; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="toDatePicker" prefWidth="140"
+                            style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <ComboBox fx:id="sortCombo" prefWidth="135"
+                          style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <Button text="Apply" onAction="#handleApplyFilters"
+                        style="-fx-background-color: #4A6B53; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 16; -fx-cursor: hand;"/>
+                <Button text="Reset" onAction="#handleResetFilters"
+                        style="-fx-background-color: #E5DFD3; -fx-text-fill: #3A423C; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 16; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="16" style="-fx-background-color: #EFECE4;">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+
+            <!-- KPI Cards -->
+            <HBox spacing="14">
+                <VBox HBox.hgrow="ALWAYS" spacing="4"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                    <Label text="Total Revenue" style="-fx-text-fill: #6B706B; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalRevenueLabel" text="EGP 0.00"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2E6F40;"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="4"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                    <Label text="Total Billed" style="-fx-text-fill: #6B706B; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalBilledLabel" text="EGP 0.00"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #242925;"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="4"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                    <Label text="Unpaid Balance" style="-fx-text-fill: #6B706B; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label fx:id="unpaidBalanceLabel" text="EGP 0.00"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #B42318;"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="4"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                    <Label text="Total Discounts" style="-fx-text-fill: #6B706B; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalDiscountsLabel" text="EGP 0.00"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #4A6B53;"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS" spacing="4"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                    <Label text="Invoices" style="-fx-text-fill: #6B706B; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label fx:id="invoiceCountLabel" text="0"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #3B5998;"/>
+                    <Label fx:id="statusBreakdownLabel" text="Paid: 0 • Partial: 0 • Unpaid: 0"
+                           style="-fx-font-size: 10.5px; -fx-text-fill: #6B706B;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Charts Row -->
+            <HBox spacing="16" prefHeight="250">
+                <VBox HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 12 16;">
+                    <Label text="Daily Revenue" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #242925;"/>
+                    <BarChart fx:id="dailyRevenueChart" legendVisible="false" animated="false" VBox.vgrow="ALWAYS">
+                        <xAxis>
+                            <CategoryAxis label="Date"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="EGP"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox prefWidth="360" spacing="6"
+                      style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 12 16;">
+                    <Label text="Revenue by Payment Type" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #242925;"/>
+                    <PieChart fx:id="paymentTypeChart" animated="false" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </HBox>
+
+            <!-- Invoices Table -->
+            <VBox VBox.vgrow="ALWAYS" spacing="8"
+                  style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-padding: 14 16;">
+                <Label text="Invoices Overview" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #242925;"/>
+                <TableView fx:id="invoicesTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #DDD6C7; -fx-border-radius: 8; -fx-background-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="Invoice ID" prefWidth="130"/>
+                        <TableColumn fx:id="patientColumn" text="Patient" prefWidth="190"/>
+                        <TableColumn fx:id="dateColumn" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="totalColumn" text="Total" prefWidth="110"/>
+                        <TableColumn fx:id="paidColumn" text="Paid" prefWidth="110"/>
+                        <TableColumn fx:id="remainingColumn" text="Remaining" prefWidth="110"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="130"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

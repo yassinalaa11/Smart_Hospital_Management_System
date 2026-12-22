@@ -1,0 +1,10 @@
+{
+  "Name" : "sameha",
+  "Age" : 43,
+  "gender" : "Female",
+  "LogedIn" : false,
+  "Salary" : 5000.0,
+  "UserName" : "sameha1@yahoo.com",
+  "Password" : "1111",
+  "ID" : 1
+}

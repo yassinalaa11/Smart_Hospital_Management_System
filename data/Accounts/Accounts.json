@@ -1,0 +1,30 @@
+{
+  "yarahazem2001@yahoo.com" : {
+    "role" : "Administrator",
+    "staffId" : "1"
+  },
+  "sameha1@yahoo.com" : {
+    "role" : "Receptionist",
+    "staffId" : "1"
+  },
+  "AhmedDoc@yahoo.com" : {
+    "role" : "Doctor",
+    "staffId" : "1"
+  },
+  "hasnaa1@yahoo.com" : {
+    "role" : "Doctor",
+    "staffId" : "2"
+  },
+  "jana1@yahoo.com" : {
+    "role" : "Doctor",
+    "staffId" : "3"
+  },
+  "hamido1@yahoo.com" : {
+    "role" : "Accountant",
+    "staffId" : "1"
+  },
+  "lobna1@yahoo.com" : {
+    "role" : "Pharmacist",
+    "staffId" : "1"
+  }
+}

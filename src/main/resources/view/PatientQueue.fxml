@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:controller="controller.PatientQueueController" prefHeight="650" prefWidth="980" spacing="16" style="-fx-background-color: #EFECE4; -fx-font-family: 'Segoe UI';" stylesheets="@../Style/Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets bottom="20" left="24" right="24" top="20" />
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="3">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="Live Patient Queue" />
+            <Label style="-fx-font-size: 12.5px; -fx-text-fill: #6B706B;" text="Search for a doctor and select them to view and manage their patient queue." />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="checkInButton" onAction="#handleCheckIn" style="-fx-background-color: #E5DFD3; -fx-text-fill: #3A423C; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand;" text="+ Check In Patient" />
+        <Button fx:id="callNextButton" onAction="#handleCallNext" style="-fx-background-color: #4A6B53; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand;" text="Call Next Patient" />
+    </HBox>
+
+    <!-- KPI Summary Cards -->
+    <HBox spacing="14">
+        <VBox spacing="4" style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 12 16;" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #6B706B;" text="Waiting" />
+            <Label  fx:id="waitingValue" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="0" />
+        </VBox>
+
+        <VBox spacing="4" style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 12 16;" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #6B706B;" text="Called" />
+            <Label  fx:id="calledValue" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="0" />
+        </VBox>
+
+        <VBox spacing="4" style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 12 16;" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #6B706B;" text="In Consultation" />
+            <Label  fx:id="inConsultationValue" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #4A6B53;" text="0" />
+        </VBox>
+
+        <VBox fx:id="averageWaitCard" spacing="4" style="-fx-background-color: #FAF9F5; -fx-background-radius: 12; -fx-border-color: #DDD6C7; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 12 16;" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #6B706B;" text="Avg. Wait" />
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="11 min" />
+        </VBox>
+    </HBox>
+
+    <!-- Main Split Section: Left Doctor Search & List | Right Selected Doctor's Queue -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Left Card: Search & Select Doctor -->
+        <VBox minWidth="250" prefWidth="280" spacing="12" style="-fx-background-color: #FAF9F5; -fx-background-radius: 14; -fx-border-color: #DDD6C7; -fx-border-radius: 14; -fx-border-width: 1;">
+            <padding>
+                <Insets bottom="16" left="16" right="16" top="16" />
+            </padding>
+
+            <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="Select Doctor" />
+
+            <TextField fx:id="doctorSearch" promptText="Search doctor name..." style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 10; -fx-font-size: 12.5px;" />
+
+            <ListView fx:id="doctorList" style="-fx-background-color: #FFFFFF; -fx-border-color: #DDD6C7; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS" />
+        </VBox>
+
+        <!-- Right Card: Selected Doctor's Patient Queue -->
+        <VBox spacing="12" style="-fx-background-color: #FAF9F5; -fx-background-radius: 14; -fx-border-color: #DDD6C7; -fx-border-radius: 14; -fx-border-width: 1;" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="16" left="18" right="18" top="16" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="2">
+                    <Label fx:id="queueTitle" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #242925;" text="Selected Doctor Queue" />
+                    <Label fx:id="queueSubtitle" style="-fx-font-size: 12px; -fx-text-fill: #6B706B;" text="Select a doctor from the left list to display their waiting patients" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="countPill" style="-fx-background-color: #E5DFD3; -fx-text-fill: #3A423C; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 5 12;" text="0 Patients" />
+            </HBox>
+
+            <TableView fx:id="queueTable" style="-fx-background-color: #FFFFFF; -fx-border-color: #DDD6C7; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="tokenColumn" prefWidth="80" text="TOKEN" />
+                    <TableColumn fx:id="patientColumn" prefWidth="175" text="PATIENT" />
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
+</VBox>

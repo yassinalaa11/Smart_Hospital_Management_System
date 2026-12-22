@@ -1,0 +1,53 @@
+{
+  "medications" : {
+    "Amoxicillin 500mg" : {
+      "Name" : "Amoxicillin 500mg",
+      "cost" : 45.0,
+      "count" : 98,
+      "Instock" : true
+    },
+    "Paracetamol 500mg" : {
+      "Name" : "Paracetamol 500mg",
+      "cost" : 20.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Ibuprofen 400mg" : {
+      "Name" : "Ibuprofen 400mg",
+      "cost" : 30.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Omeprazole 20mg" : {
+      "Name" : "Omeprazole 20mg",
+      "cost" : 55.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Azithromycin 250mg" : {
+      "Name" : "Azithromycin 250mg",
+      "cost" : 70.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Cetirizine 10mg" : {
+      "Name" : "Cetirizine 10mg",
+      "cost" : 25.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Metformin 500mg" : {
+      "Name" : "Metformin 500mg",
+      "cost" : 35.0,
+      "count" : 100,
+      "Instock" : true
+    },
+    "Vitamin D3 1000 IU" : {
+      "Name" : "Vitamin D3 1000 IU",
+      "cost" : 90.0,
+      "count" : 99,
+      "Instock" : true
+    }
+  },
+  "pending" : [ ]
+}

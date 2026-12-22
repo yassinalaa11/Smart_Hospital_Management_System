@@ -1,0 +1,34 @@
+{
+  "1" : {
+    "timeSlot" : {
+      "Booked" : true,
+      "Start" : "13:00:00",
+      "End" : "14:00:00"
+    },
+    "Date" : "2026-12-22",
+    "doctorId" : 3,
+    "patientId" : 1,
+    "operation" : {
+      "price" : 250.0,
+      "name" : "check_up"
+    },
+    "status" : "COMPLETED",
+    "id" : 1
+  },
+  "2" : {
+    "timeSlot" : {
+      "Booked" : true,
+      "Start" : "12:00:00",
+      "End" : "13:00:00"
+    },
+    "Date" : "2026-12-22",
+    "doctorId" : 3,
+    "patientId" : 2,
+    "operation" : {
+      "price" : 250.0,
+      "name" : "check_up"
+    },
+    "status" : "COMPLETED",
+    "id" : 2
+  }
+}

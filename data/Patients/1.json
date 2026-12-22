@@ -1,0 +1,22 @@
+{
+  "patientID" : 1,
+  "name" : "yassin",
+  "phone" : "01023480700",
+  "address" : "louran",
+  "dateOfBirth" : "2006-11-11",
+  "active" : true,
+  "history" : [ {
+    "date" : "2026-12-22",
+    "DoctorName" : "Jana",
+    "DoctorId" : 3,
+    "diagnosis" : "headache",
+    "clinicalNotes" : "",
+    "prescription" : "Vitamin D3 1000 IU x1 (twice a day)",
+    "bloodPressure" : "",
+    "heartRate" : "",
+    "temperature" : "",
+    "oxygen" : ""
+  } ],
+  "operations" : [ ],
+  "allergies" : ""
+}

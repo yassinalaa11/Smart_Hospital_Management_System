@@ -1,0 +1,37 @@
+{
+  "Name" : "Jana",
+  "Age" : 24,
+  "gender" : "Female",
+  "LogedIn" : false,
+  "Salary" : 10000.0,
+  "UserName" : "jana1@yahoo.com",
+  "Password" : "4444",
+  "ID" : 3,
+  "timeSlots" : [ {
+    "Booked" : false,
+    "Start" : "12:00:00",
+    "End" : "13:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "13:00:00",
+    "End" : "14:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "14:00:00",
+    "End" : "15:00:00"
+  }, {
+    "Booked" : false,
+    "Start" : "15:00:00",
+    "End" : "16:00:00"
+  } ],
+  "patients" : {
+    "day" : "2026-12-22",
+    "waiting" : [ ],
+    "checkedIn" : [ 1, 2 ],
+    "called" : 2
+  },
+  "start" : "12:00:00",
+  "end" : "16:00:00",
+  "currentPatientId" : null,
+  "Active" : true
+}
